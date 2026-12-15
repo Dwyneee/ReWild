@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Me | ReWild Earth</title>
+  <link rel="stylesheet" href="main.css" />
+</head>
+<body>
+  <div class="top-strip">
+    <span class="welcome-top" id="welcome-banner">Welcome, Dwayne</span>
+  </div>
+
+  <header class="site-header">
+    <a href="main.html" class="brand">
+      ReWild Earth <span class="divider">|</span> <span class="sub">Bio Leaf</span>
+    </a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="main.html">Home</a>
+      <a href="students.html">Students</a>
+      <a href="about.html" class="active-link">About Me</a>
+      <a href="contact.html">Contact Us</a>
+      <a href="project.html">Project</a>
+      <a href="login.html" id="sign-out-link">Sign Out</a>
+    </nav>
+  </header>
+
+  <main class="container" id="top">
+    <p class="eyebrow">Profile &amp; Portal Overview</p>
+    <h1>About Me</h1>
+
+    <div class="about-hero">
+      <div class="portrait-frame">
+        <img src="profile-pic.png" alt="Portrait of Dwayne" class="portrait-image" />
+      </div>
+      <p class="lead about-lead">
+        I&rsquo;m Dwayne Anthony Panaguiton, a BSIT student in Cagayan de Oro City building this
+        website for an Environmental Science PIT on deforestation and
+        biodiversity loss synergies.
+      </p>
+    </div>
+
+    <section class="block">
+      <h2>Details</h2>
+      <ul class="detail-list">
+        <li>
+          <span class="detail-label">Name</span>
+          <span class="detail-value">Dwayne Anthony Panaguiton</span>
+        </li>
+        <li>
+          <span class="detail-label">Academic Track</span>
+          <span class="detail-value">BS Information Technology &mdash; USTP CDO (Section IT2R12)</span>
+        </li>
+        <li>
+          <span class="detail-label">Location</span>
+          <span class="detail-value">Cagayan de Oro City, Philippines</span>
+        </li>
+        <li>
+          <span class="detail-label">PIT Subject</span>
+          <span class="detail-value">Deforestation and Biodiversity Loss Synergies</span>
+        </li>
+      </ul>
+    </section>
+
+    <section class="block">
+      <h2>About This Website</h2>
+      <p>
+        ReWild Earth presents how habitat clearing and biodiversity decline reinforce one
+        another&mdash;through edge effects, disrupted species interactions, and weaker
+        ecosystem resilience&mdash;using a calm, text-focused interface with no visual clutter.
+      </p>
+    </section>
+
+    <section class="block">
+      <h2>Let&rsquo;s Connect together</h2>
+      <div class="qr-minimal">
+        <div class="qr-frame">
+          <img src="facebook_qr.png" alt="Facebook Profile QR Code" class="qr-image" />
+        </div>
+        <div class="qr-meta">
+          <p class="qr-title">Dwayne Anthony Panaguiton</p>
+          <p class="qr-note">
+            Let&rsquo;s socialize by scanning the QR directly to my Profile.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <a href="main.html" class="footer-brand">ReWild Earth | Bio Leaf</a>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="main.html">Home</a>
+        <a href="students.html">Students</a>
+        <a href="about.html">About Me</a>
+        <a href="contact.html">Contact Us</a>
+        <a href="project.html">Project</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    const ACTIVE_USER_KEY = "rewild_active_user";
+    const welcomeBanner = document.getElementById("welcome-banner");
+    const signOutLink = document.getElementById("sign-out-link");
+
+    const savedUser = JSON.parse(localStorage.getItem(ACTIVE_USER_KEY) || "null");
+    if (savedUser && savedUser.name) {
+      welcomeBanner.textContent = `Welcome, ${savedUser.name}`;
+    }
+
+    signOutLink.addEventListener("click", () => {
+      localStorage.removeItem(ACTIVE_USER_KEY);
+    });
+  </script>
+</body>
+</html>

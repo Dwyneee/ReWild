@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Students | ReWild Earth</title>
+  <link rel="stylesheet" href="main.css" />
+</head>
+<body>
+  <div class="top-strip">
+    <span class="welcome-top" id="welcome-banner">Welcome, Dwayne</span>
+  </div>
+
+  <header class="site-header">
+    <a href="main.html" class="brand">
+      ReWild Earth <span class="divider">|</span> <span class="sub">Bio Leaf</span>
+    </a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="main.html">Home</a>
+      <a href="students.html" class="active-link">Students</a>
+      <a href="about.html">About Me</a>
+      <a href="contact.html">Contact Us</a>
+      <a href="project.html">Project</a>
+      <a href="login.html" id="sign-out-link">Sign Out</a>
+    </nav>
+  </header>
+
+  <main class="container" id="top">
+    <p class="eyebrow">Visitors &amp; Student Directory</p>
+    <h1>Students</h1>
+    <p class="lead">
+      Displays students who have logged in with their Name and University ID, along with
+      current tab status.
+    </p>
+
+    <section class="block">
+      <h2>Students</h2>
+      <ul class="student-list" id="student-list"></ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <a href="main.html" class="footer-brand">ReWild Earth | Bio Leaf</a>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="main.html">Home</a>
+        <a href="students.html">Students</a>
+        <a href="about.html">About Me</a>
+        <a href="contact.html">Contact Us</a>
+        <a href="project.html">Project</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    const ACTIVE_USER_KEY = "rewild_active_user";
+    const ID_NAMES_KEY = "rewild_id_names";
+
+    const welcomeBanner = document.getElementById("welcome-banner");
+    const signOutLink = document.getElementById("sign-out-link");
+    const studentList = document.getElementById("student-list");
+
+    const savedUser = JSON.parse(localStorage.getItem(ACTIVE_USER_KEY) || "null");
+    const currentUser =
+      savedUser && savedUser.name
+        ? { id: String(savedUser.id || ""), name: String(savedUser.name) }
+        : null;
+
+    if (currentUser && currentUser.name) {
+      welcomeBanner.textContent = `Welcome, ${currentUser.name}`;
+    }
+
+    signOutLink.addEventListener("click", () => {
+      localStorage.removeItem(ACTIVE_USER_KEY);
+    });
+
+    function buildStudentRecords(isCurrentTabActive) {
+      const recordsMap = new Map();
+
+      const savedIdNames = JSON.parse(localStorage.getItem(ID_NAMES_KEY) || "{}");
+      Object.entries(savedIdNames).forEach(([id, name]) => {
+        const cleanId = String(id).trim();
+        const cleanName = String(name || "").trim();
+        if (cleanId && cleanName) {
+          const isCurrent = currentUser && cleanId === currentUser.id;
+          recordsMap.set(cleanId, {
+            id: cleanId,
+            name: cleanName,
+            isActive: isCurrent ? isCurrentTabActive : false
+          });
+        }
+      });
+
+      if (currentUser && currentUser.id && currentUser.name) {
+        recordsMap.set(currentUser.id, {
+          id: currentUser.id,
+          name: currentUser.name,
+          isActive: isCurrentTabActive
+        });
+      }
+
+      return Array.from(recordsMap.values());
+    }
+
+    function renderStudents() {
+      const isCurrentTabActive = !document.hidden;
+      const students = buildStudentRecords(isCurrentTabActive);
+
+      studentList.innerHTML = "";
+
+      if (students.length === 0) {
+        const emptyLi = document.createElement("li");
+        emptyLi.className = "student-row";
+        emptyLi.innerHTML = `<span class="student-id">No students logged in yet.</span>`;
+        studentList.appendChild(emptyLi);
+        return;
+      }
+
+      students.forEach((student) => {
+        const li = document.createElement("li");
+        li.className = "student-row";
+
+        const infoDiv = document.createElement("div");
+        infoDiv.className = "student-info";
+
+        const nameSpan = document.createElement("span");
+        nameSpan.className = "student-name";
+        nameSpan.textContent = student.name;
+
+        const idSpan = document.createElement("span");
+        idSpan.className = "student-id";
+        idSpan.textContent = `ID: ${student.id}`;
+
+        infoDiv.appendChild(nameSpan);
+        infoDiv.appendChild(idSpan);
+
+        const statusWrap = document.createElement("div");
+        statusWrap.className = "status-wrap";
+
+        const dot = document.createElement("span");
+        dot.className = `status-dot ${student.isActive ? "is-active" : "is-offline"}`;
+
+        const statusText = document.createElement("span");
+        statusText.className = `status-text ${student.isActive ? "is-active" : "is-offline"}`;
+        statusText.textContent = student.isActive ? "Active" : "Offline";
+
+        statusWrap.appendChild(dot);
+        statusWrap.appendChild(statusText);
+
+        li.appendChild(infoDiv);
+        li.appendChild(statusWrap);
+        studentList.appendChild(li);
+      });
+    }
+
+    renderStudents();
+    document.addEventListener("visibilitychange", renderStudents);
+    window.addEventListener("pagehide", renderStudents);
+  </script>
+</body>
+</html>

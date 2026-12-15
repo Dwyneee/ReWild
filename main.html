@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deforestation and Biodiversity Loss Synergies</title>
+  <link rel="stylesheet" href="main.css" />
+</head>
+<body>
+  <div class="top-strip">
+    <span class="welcome-top" id="welcome-banner">Welcome, Dwayne</span>
+  </div>
+
+  <header class="site-header">
+    <a href="main.html" class="brand">
+      ReWild Earth <span class="divider">|</span> <span class="sub">Bio Leaf</span>
+    </a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="main.html" class="active-link">Home</a>
+      <a href="students.html">Students</a>
+      <a href="about.html">About Me</a>
+      <a href="contact.html">Contact Us</a>
+      <a href="project.html">Project</a>
+      <a href="login.html" id="sign-out-link">Sign Out</a>
+    </nav>
+  </header>
+
+  <main class="container" id="top">
+    <p class="eyebrow">Environmental Science PIT</p>
+    <h1>Deforestation and Biodiversity Loss Synergies</h1>
+    <p class="lead">
+      Clearing forests removes species, and losing species makes forests harder to recover.
+      Each loss accelerates the other.
+    </p>
+
+    <section id="synergies" class="block">
+      <h2>How They Reinforce Each Other</h2>
+      <ul class="list">
+        <li>
+          <span>Edge &amp; Patch Effects</span>
+          <p>Smaller, broken-up forest patches dry out along edges and lose interior species faster.</p>
+        </li>
+        <li>
+          <span>Lost Seed &amp; Pollinator Roles</span>
+          <p>Fewer birds, bats, insects, and forest animals means slower natural tree regrowth.</p>
+        </li>
+        <li>
+          <span>Lower Resilience</span>
+          <p>Less diverse forests struggle to bounce back from drought, fire, pests, and clearing.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section id="impacts" class="block">
+      <h2>Wider Effects</h2>
+      <p>
+        Together, forest loss and biodiversity decline weaken watersheds, loosen soil on
+        slopes, and reduce carbon storage—turning local disturbances into longer-lasting
+        environmental strain.
+      </p>
+    </section>
+
+    <section id="sources" class="block">
+      <h2>Sources</h2>
+      <ul class="source-list">
+        <li>
+          <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4643828/" target="_blank" rel="noopener noreferrer">
+            Haddad et al. (2015) — Habitat fragmentation and its lasting impact
+          </a>
+        </li>
+        <li>
+          <a href="https://www.researchgate.net/publication/397194657_Deforestation_and_Biodiversity_Loss_Drivers_Tipping_Points_and_Policy_Solutions_-_A_Brief_Review_of_Recent_Advances" target="_blank" rel="noopener noreferrer">
+            Deforestation and Biodiversity Loss: Drivers, Tipping Points, and Policy Solutions
+          </a>
+        </li>
+        <li>
+          <a href="https://eos.com/blog/forest-fragmentation/" target="_blank" rel="noopener noreferrer">
+            EOS — Forest Fragmentation: Causes, Effects, &amp; Conservation Efforts
+          </a>
+        </li>
+        <li>
+          <a href="https://www.britannica.com/science/deforestation/Effects" target="_blank" rel="noopener noreferrer">
+            Britannica — Deforestation &amp; Ecosystem Effects
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <nav class="page-nav" aria-label="Article pagination">
+      <span class="page-nav-item spacer" aria-hidden="true"></span>
+      <a href="next-page.html" class="page-nav-item next">
+        <span class="page-nav-dir">Next Page &rarr;</span>
+        <span class="page-nav-title">Why Understanding This Feedback Loop Matters</span>
+      </a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <a href="main.html" class="footer-brand">ReWild Earth | Bio Leaf</a>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="main.html">Home</a>
+        <a href="students.html">Students</a>
+        <a href="about.html">About Me</a>
+        <a href="contact.html">Contact Us</a>
+        <a href="project.html">Project</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    const ACTIVE_USER_KEY = "rewild_active_user";
+    const welcomeBanner = document.getElementById("welcome-banner");
+    const signOutLink = document.getElementById("sign-out-link");
+
+    const savedUser = JSON.parse(localStorage.getItem(ACTIVE_USER_KEY) || "null");
+    if (savedUser && savedUser.name) {
+      welcomeBanner.textContent = `Welcome, ${savedUser.name}`;
+    }
+
+    signOutLink.addEventListener("click", () => {
+      localStorage.removeItem(ACTIVE_USER_KEY);
+    });
+  </script>
+</body>
+</html>

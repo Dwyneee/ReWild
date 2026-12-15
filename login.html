@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ReWild Earth | Login</title>
+  <link rel="stylesheet" href="login.css" />
+</head>
+<body>
+  <div class="top-strip"></div>
+
+  <main class="login-wrapper">
+    <header class="login-header">
+      <a href="#top" class="brand">
+        ReWild Earth <span class="divider">|</span> <span class="sub">Login</span>
+      </a>
+    </header>
+
+    <div class="login-grid">
+      <section class="login-card" aria-label="University Login">
+        <div class="alert-box error" id="error-msg" role="alert" hidden>
+          The University ID or password you've entered was incorrect!
+        </div>
+
+        <form id="login-form">
+          <div class="form-group">
+            <label for="login-id">University ID</label>
+            <input
+              type="text"
+              id="login-id"
+              inputmode="numeric"
+              pattern="[0-9]+"
+              placeholder="ID Number"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="login-password">Password</label>
+            <input
+              type="password"
+              id="login-password"
+              placeholder="Use (1234) "
+              required
+            />
+          </div>
+
+          <button type="submit" class="btn-login">Login</button>
+        </form>
+
+        <div class="welcome-box" id="welcome-box" hidden>
+          <p class="welcome-title">Logged In</p>
+          <p class="welcome-text" id="welcome-text"></p>
+          <button type="button" class="btn-secondary" id="logout-btn">Log Out</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Dark Transparent Overlay + Name of the ID Popup -->
+  <div class="modal-overlay" id="name-modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <h2 id="modal-title">Name of the ID</h2>
+      <p class="modal-sub">Name of the ID Owner? (ID: <strong id="modal-id-display"></strong>)</p>
+
+      <div class="form-group">
+        <label for="modal-student-name">Name of the ID Owner?</label>
+        <input
+          type="text"
+          id="modal-student-name"
+          placeholder="Enter your name"
+        />
+      </div>
+
+      <p class="modal-error" id="modal-error" hidden>Please enter the name of this ID.</p>
+
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" id="cancel-modal">Cancel</button>
+        <button type="button" class="btn-login" id="confirm-name-btn">Continue</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="login.js"></script>
+</body>
+</html>

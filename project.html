@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project | ReWild Earth</title>
+  <link rel="stylesheet" href="main.css" />
+</head>
+<body>
+  <div class="top-strip">
+    <span class="welcome-top" id="welcome-banner">Welcome, Dwayne</span>
+  </div>
+
+  <header class="site-header">
+    <a href="main.html" class="brand">
+      ReWild Earth <span class="divider">|</span> <span class="sub">Bio Leaf</span>
+    </a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="main.html">Home</a>
+      <a href="students.html">Students</a>
+      <a href="about.html">About Me</a>
+      <a href="contact.html">Contact Us</a>
+      <a href="project.html" class="active-link">Project</a>
+      <a href="login.html" id="sign-out-link">Sign Out</a>
+    </nav>
+  </header>
+
+  <main class="container" id="top">
+    <p class="eyebrow">PIT Overview</p>
+    <h1>Deforestation and Biodiversity Loss Synergies</h1>
+    <p class="lead">
+      Project scope, key themes, and structure for the Environmental Science presentation.
+    </p>
+
+    <section class="block">
+      <h2>Project Focus Areas</h2>
+      <ul class="list">
+        <li>
+          <span>Synergistic Feedbacks</span>
+          <p>How habitat clearing and biodiversity decline reinforce each other over time.</p>
+        </li>
+        <li>
+          <span>Ecological &amp; Watershed Impacts</span>
+          <p>Effects on edge environments, species interactions, soil stability, and water flow.</p>
+        </li>
+        <li>
+          <span>Portal Architecture</span>
+          <p>Student ID login portal (<code>login.html</code>), live student status directory (<code>students.html</code>), and quite simple study discussion overview (<code>main.html</code>).</p>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <a href="main.html" class="footer-brand">ReWild Earth | Bio Leaf</a>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="main.html">Home</a>
+        <a href="students.html">Students</a>
+        <a href="about.html">About Me</a>
+        <a href="contact.html">Contact Us</a>
+        <a href="project.html">Project</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    const ACTIVE_USER_KEY = "rewild_active_user";
+    const welcomeBanner = document.getElementById("welcome-banner");
+    const signOutLink = document.getElementById("sign-out-link");
+
+    const savedUser = JSON.parse(localStorage.getItem(ACTIVE_USER_KEY) || "null");
+    if (savedUser && savedUser.name) {
+      welcomeBanner.textContent = `Welcome, ${savedUser.name}`;
+    }
+
+    signOutLink.addEventListener("click", () => {
+      localStorage.removeItem(ACTIVE_USER_KEY);
+    });
+  </script>
+</body>
+</html>
